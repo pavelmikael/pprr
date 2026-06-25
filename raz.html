@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Question For You ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ffe6ee,#ffd6f5);
+    font-family:Arial,sans-serif;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+}
+
+h1{
+    color:#ff4d88;
+    margin-bottom:30px;
+}
+
+.buttons{
+    position:relative;
+    height:120px;
+}
+
+button{
+    padding:15px 35px;
+    font-size:20px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+#yesBtn{
+    background:#4CAF50;
+    color:white;
+    margin-right:20px;
+}
+
+#noBtn{
+    background:#ff4d4d;
+    color:white;
+    position:absolute;
+}
+
+#message{
+    display:none;
+    font-size:28px;
+    color:#ff4d88;
+    margin-top:30px;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h1>raz only 10 min ok ? ❤️</h1>
+
+```
+<div class="buttons">
+    <button id="yesBtn">Yes 💕</button>
+    <button id="noBtn">No 😢</button>
+</div>
+
+<div id="message">
+    I knew you'd say yes gul gul gyan! ❤️🥰
+</div>
+```
+
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const yesBtn = document.getElementById("yesBtn");
+const message = document.getElementById("message");
+
+let attempts = 0;
+
+function handleNo() {
+    attempts++;
+
+    if (attempts === 1) {
+        noBtn.style.transform = "scale(0.8)";
+    }
+
+    else if (attempts === 2) {
+        noBtn.style.transform = "scale(0.6)";
+    }
+
+    else if (attempts === 3) {
+        noBtn.style.transform = "scale(0.4)";
+        noBtn.style.left = "20px";
+        noBtn.style.top = "-40px";
+    }
+
+    else {
+        const x = Math.random() * (window.innerWidth - 100);
+        const y = Math.random() * (window.innerHeight - 100);
+
+        noBtn.style.position = "fixed";
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+
+        yesBtn.style.transform =
+            `scale(${1 + (attempts - 3) * 0.2})`;
+    }
+}
+
+noBtn.addEventListener("click", handleNo);
+noBtn.addEventListener("mouseover", () => {
+    if (attempts >= 3) {
+        handleNo();
+    }
+});
+
+yesBtn.addEventListener("click", () => {
+    document.querySelector(".buttons").style.display = "none";
+    message.style.display = "block";
+});
+</script>
+
+
+</body>
+</html>
